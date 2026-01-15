@@ -2,7 +2,6 @@ import json
 import os
 import subprocess
 import tempfile
-from typing import List
 
 STEMS = ["vocals", "drums", "bass", "guitar", "piano", "shizzle"]
 

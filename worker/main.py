@@ -9,15 +9,6 @@ import boto3
 import requests
 
 STEMS = ["vocals", "drums", "bass", "guitar", "piano", "shizzle"]
-STATUSES = [
-    "leased",
-    "downloading",
-    "processing_local",
-    "uploaded_source",
-    "runpod_processing",
-    "uploaded_outputs",
-    "outputs_ready",
-]
 
 
 def get_s3_client():

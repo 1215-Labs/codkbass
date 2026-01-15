@@ -3,6 +3,7 @@ import sys
 import time
 
 import boto3
+from botocore.exceptions import ClientError
 import requests
 
 STEMS = ["vocals", "drums", "bass", "guitar", "piano", "shizzle"]
@@ -52,7 +53,7 @@ def main() -> None:
     for key in expected_keys:
         try:
             s3_client.head_object(Bucket=bucket, Key=key)
-        except Exception as exc:  # noqa: BLE001
+        except ClientError as exc:
             print(f"missing key: {key}: {exc}", file=sys.stderr)
             sys.exit(1)
 
